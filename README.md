@@ -20,25 +20,21 @@ npm run preview      # serve dist/ locally
 ## Deployment
 
 The site is hosted on [Netlify](https://www.netlify.com), which is connected to this repository.
-Every push to `master` is built and published to https://www.saschageyer.com automatically,
-usually within a minute.
+Every push to `master` is linted, built and published to https://www.saschageyer.com
+automatically, usually within a minute. If lint or the build fails, nothing is published and the
+previous version stays live. Earlier deploys can be restored from the Deploys page in Netlify.
 
 The build settings (build command, `dist/` publish directory, Node version) are in `netlify.toml`.
 They take precedence over the build settings in the Netlify UI, so change them in the file.
 
-## Releasing
+## Versioning
 
-Every push to `master` and every pull request is linted and built by the CI workflow.
-
-To cut a release, bump the version and push the tag:
+To mark a version, bump it and push the tag:
 
 ```sh
 npm version patch    # or minor / major: updates package.json, commits, and tags vX.Y.Z
 git push --follow-tags
 ```
 
-The tag triggers the release workflow, which builds the site and creates a GitHub release with
-generated notes and the built site attached as `sdg-vX.Y.Z.zip`.
-
-Releases only version the code; they don't control what's live. Netlify deploys whatever is on
+Tags are optional markers; they don't control what's live. Netlify deploys whatever is on
 `master`, whether or not it has been tagged.
