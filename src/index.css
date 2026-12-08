@@ -1,6 +1,7 @@
 @font-face {
   font-family: din;
-  src: url('../public/DINWebPro.woff') format('woff');
+  src: url('./assets/DINWebPro.woff') format('woff');
+  font-display: swap;
 }
 
 body, html {
@@ -44,15 +45,15 @@ a {
   display: flex;
   justify-content: space-evenly;
   list-style-type: none;
+}
 
-  &__svg {
-    height: 45px;
-    width: 45px;
-    fill: #fff;
-    transition: all 0.1s;
+.contact__svg {
+  height: 45px;
+  width: 45px;
+  fill: #fff;
+  transition: transform 0.1s;
+}
 
-    &:hover {
-      transform: scale(1.25);
-    }
-  }
+.contact__svg:hover {
+  transform: scale(1.25);
 }
